@@ -1,0 +1,54 @@
+.SignUpBanner {
+  text-align: center;
+  padding: 3rem 1rem;
+  border-radius: 12px;
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.SignUpBanner h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #1e40af;
+}
+
+.signup-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap; /* allows wrapping on smaller screens */
+}
+
+.signup-form input {
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+  padding: 0.8rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.2s ease-in-out;
+}
+
+.signup-form input:focus {
+  border-color: #4a90e2;
+  outline: none;
+}
+
+.signup-form button {
+  background: #3B95FC;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.signup-form button:hover {
+  background: #357abd;
+}

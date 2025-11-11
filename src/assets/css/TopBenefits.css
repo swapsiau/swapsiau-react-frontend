@@ -1,0 +1,56 @@
+.TopBenefits {
+  padding: 4rem 2rem;
+  background: #ffffff;
+  text-align: center;
+}
+
+.TopBenefits h2 {
+  font-size: 2rem;
+  color: #1e40af;
+  margin-bottom: 3rem;
+}
+
+.benefit-circle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.circle-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.icon-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #e0ecff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #2563eb;
+  margin-bottom: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.circle-benefit h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.circle-benefit p {
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.circle-benefit:hover .icon-circle {
+  background-color: #2563eb;
+  color: #fff;
+}

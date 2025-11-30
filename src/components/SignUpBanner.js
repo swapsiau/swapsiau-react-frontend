@@ -7,15 +7,40 @@ const SignUpBanner = () => {
     email: ''
   });
 
+  const [status, setStatus] = useState(null); // 'success' | 'error' | null
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Later: send this to backend / API
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      const res = await fetch('/api/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to submit');
+      }
+
+      setStatus('success');
+      setFormData({ name: '', email: '' });
+    } catch (err) {
+      console.error('Signup error:', err);
+      setStatus('error');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -38,9 +63,22 @@ const SignUpBanner = () => {
           onChange={handleChange}
           required
         />
-        <button type="submit">Sign Up Now</button>
+        <button type="submit" disabled={loading}>
+          {loading ? 'Submitting…' : 'Sign Up Now'}
+        </button>
       </form>
-      
+
+      {status === 'success' && (
+        <p className="signup-success">
+          Thanks for your interest! We’ll be in touch soon.
+        </p>
+      )}
+
+      {status === 'error' && (
+        <p className="signup-error">
+          Something went wrong. Please try again in a moment.
+        </p>
+      )}
     </section>
   );
 };
